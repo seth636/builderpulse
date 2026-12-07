@@ -213,9 +213,6 @@ export default function Sidebar() {
         {sectionLabel('Main')}
         <NavItem href="/dashboard" Icon={IconDashboard} label="Dashboard" active={isActive('/dashboard')} />
         <NavItem href="/alerts" Icon={IconBell} label="Alerts" active={isActive('/alerts')} badge={alertCount} />
-        {(session?.user as any)?.role === 'admin' && (
-          <NavItem href="/command" Icon={IconDashboard} label="Command Center" active={isActive('/command')} />
-        )}
 
         {sectionLabel('Settings')}
         <NavItem href="/settings/clients" Icon={IconUsers} label="Clients" active={isActive('/settings/clients')} />
