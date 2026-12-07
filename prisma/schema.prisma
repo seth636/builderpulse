@@ -407,3 +407,75 @@ model ClientIntegration {
   @@unique([client_id, provider])
   @@map("client_integrations")
 }
+
+// ── Command Center (Seth's personal master dashboard) ─────────────────────
+// business: hbm | checkpoint | works | personal
+
+model CommandDecision {
+  id           Int       @id @default(autoincrement())
+  business     String    @default("hbm")
+  client_slug  String?
+  title        String
+  context      String?   @db.Text
+  options      Json      // string[]
+  raised_by    String    @default("seth") // grok | claude | clickup | seth
+  source_ref   String?   // slack thread ts, clickup task id, etc.
+  source_url   String?
+  urgency      String    @default("normal") // low | normal | high
+  due_date     DateTime?
+  status       String    @default("open") // open | decided | dismissed
+  decision     String?
+  note         String?   @db.Text
+  decided_at   DateTime?
+  claude_reply String?   @db.Text
+  grok_sent_at DateTime?
+  created_at   DateTime  @default(now())
+  updated_at   DateTime  @updatedAt
+
+  @@index([business, status])
+  @@map("command_decisions")
+}
+
+model CommandProject {
+  id          Int      @id @default(autoincrement())
+  business    String   @default("personal")
+  name        String
+  kind        String   @default("side") // client | internal | side
+  status      String   @default("active") // active | paused | shipped | idea
+  progress    Int      @default(0)
+  next_step   String?
+  link        String?
+  sort        Int      @default(0)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@map("command_projects")
+}
+
+model CommandPriority {
+  id         Int      @id @default(autoincrement())
+  business   String   @default("hbm")
+  title      String
+  horizon    String   @default("week") // week | quarter
+  done       Boolean  @default(false)
+  sort       Int      @default(0)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("command_priorities")
+}
+
+model CommandMessage {
+  id         Int      @id @default(autoincrement())
+  business   String   @default("hbm")
+  target     String   // claude | grok | both
+  direction  String   @default("out") // out | in
+  author     String   // seth | claude | grok
+  body       String   @db.Text
+  ref_type   String?  // decision | project | client
+  ref_id     String?
+  created_at DateTime @default(now())
+
+  @@index([business, created_at])
+  @@map("command_messages")
+}
