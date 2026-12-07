@@ -24,8 +24,7 @@ export default function LoginPage() {
       if (result?.error) {
         setError('Invalid email or password');
       } else {
-        const cb = new URLSearchParams(window.location.search).get('callbackUrl');
-        router.push(cb && cb.startsWith('/') && !cb.startsWith('//') ? cb : '/dashboard');
+        router.push('/dashboard');
         router.refresh();
       }
     } catch {
@@ -141,7 +140,7 @@ export default function LoginPage() {
             />
           </div>
 
-          {/* Password */}
+          {/* Password */
           <div>
             <label style={{
               display: 'block',
@@ -181,7 +180,7 @@ export default function LoginPage() {
             />
           </div>
 
-          {/* Error */}
+          {/* Error */
           {error && (
             <div style={{
               backgroundColor: 'rgba(239,68,68,0.1)',
