@@ -1,0 +1,22 @@
+{
+  "name": "command-center-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop window for the Command Center (/command in BuilderPulse)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.homebuildermarketers.commandcenter",
+    "productName": "Command Center",
+    "files": ["main.js"],
+    "mac": { "category": "public.app-category.productivity" }
+  }
+}

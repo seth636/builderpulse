@@ -1,0 +1,148 @@
+/* Command Center tokens. Spec: docs/command-center/DESIGN_STANDARD.md */
+.cc-root {
+  --cc-primary: #05b6b6;
+  --cc-glow: #01dcd8;
+  --cc-mint: #daffff;
+  --cc-deep: #037a7a;
+  --cc-abyss: #06343a;
+  --cc-bg: #040809;
+  --cc-card: #0a1113;
+  --cc-card-2: #0e171a;
+  --cc-line: rgba(218, 255, 255, 0.07);
+  --cc-line-hover: rgba(1, 220, 216, 0.25);
+  --cc-text: #f2fbfb;
+  --cc-text-2: #9fb5b7;
+  --cc-text-3: #5d7476;
+  --cc-up: #3ee08f;
+  --cc-down: #ff5c5c;
+  --cc-warn: #ffb547;
+  --cc-grok: #b6a4ff;
+  --cc-claude: #ff9a6b;
+
+  background:
+    radial-gradient(1200px 500px at 70% -10%, rgba(5, 182, 182, 0.10), transparent 60%),
+    var(--cc-bg);
+  color: var(--cc-text);
+  min-height: 100vh;
+  font-variant-numeric: tabular-nums;
+}
+
+.cc-card {
+  background: var(--cc-card);
+  border: 1px solid var(--cc-line);
+  border-radius: 18px;
+  padding: 20px;
+  transition: border-color 200ms ease;
+  position: relative;
+  min-width: 0;
+}
+.cc-card:hover { border-color: var(--cc-line-hover); }
+
+.cc-panel {
+  background: var(--cc-card-2);
+  border: 1px solid var(--cc-line);
+  border-radius: 12px;
+}
+
+.cc-hero {
+  background:
+    radial-gradient(400px 200px at 85% 10%, rgba(218, 255, 255, 0.25), transparent 60%),
+    linear-gradient(145deg, var(--cc-primary) 0%, var(--cc-deep) 55%, var(--cc-abyss) 100%);
+  border: 1px solid rgba(218, 255, 255, 0.2);
+}
+
+.cc-hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(218, 255, 255, 0.10) 0 2px,
+    transparent 2px 6px
+  );
+  background-color: var(--cc-card-2);
+}
+
+.cc-pill-group {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cc-card);
+  border: 1px solid var(--cc-line);
+}
+.cc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--cc-text-2);
+  transition: all 200ms ease;
+  white-space: nowrap;
+}
+.cc-pill:hover { color: var(--cc-text); }
+.cc-pill[data-active='true'] {
+  background: var(--cc-mint);
+  color: #031c1d;
+  font-weight: 500;
+}
+
+.cc-btn-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cc-mint);
+  background: linear-gradient(180deg, rgba(5, 182, 182, 0.35), rgba(5, 182, 182, 0.15));
+  border: 1px solid rgba(1, 220, 216, 0.6);
+  box-shadow: 0 0 24px rgba(1, 220, 216, 0.25);
+  transition: box-shadow 200ms ease;
+}
+.cc-btn-glow:hover { box-shadow: 0 0 32px rgba(1, 220, 216, 0.45); }
+
+.cc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--cc-text);
+  background: var(--cc-card-2);
+  border: 1px solid var(--cc-line);
+  transition: all 200ms ease;
+}
+.cc-btn:hover { border-color: var(--cc-line-hover); color: var(--cc-mint); }
+
+.cc-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cc-line);
+  color: var(--cc-text-2);
+  transition: all 200ms ease;
+  flex-shrink: 0;
+}
+.cc-icon-btn:hover { color: var(--cc-glow); border-color: var(--cc-line-hover); }
+
+.cc-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.cc-scroll::-webkit-scrollbar-thumb { background: rgba(218, 255, 255, 0.08); border-radius: 999px; }
+
+.cc-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--cc-up);
+  animation: cc-pulse 1.8s ease-in-out infinite;
+}
+@keyframes cc-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.cc-glow-text { text-shadow: 0 0 24px rgba(1, 220, 216, 0.45); }
